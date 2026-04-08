@@ -1,0 +1,91 @@
+patient [icon: users, color: blue] {
+  patient_id string pk
+  patient_name string
+  phone_number string
+  patient_address string
+  patient_gender string
+  created_at date
+}
+
+emergency [icon: home] {
+  emergency_id string pk
+  patient_id string fk
+  emergency_name string
+  emergency_contact string
+  emergency_address string
+  relation string
+}
+
+doctor [icon: users, color: blue] {
+  doctor_id string pk
+  doctor_name string
+  doctor_address string
+  doctor_phone string
+  doctor_specialization string
+  doctor_experience int 
+  doctor_department string
+  doctor_joined date
+}
+
+appointment [icon: folder] {
+ appointment_id string pk
+ doctor_id string fk
+ patient_id string fk 
+ symptoms text
+ created_at date
+ appointment_datetime datetime
+ status string
+}
+
+consultation [icon: message-circle, color: green] {
+ consultation_id string pk
+ patient_id string fk
+ doctor_id string fk
+ appointment_id string fk null
+ consultation_summary string 
+ consultation_datetime datetime
+ status string
+}
+
+test [icon: mail, color: green] {
+  test_id string pk
+  consultation_id string fk
+  test_name string
+  created_at datetime
+  status string
+}
+
+report [icon:mail, color:blue]{
+  report_id string pk
+  test_id string fk
+  report_summary string
+  created_at datetime
+  status string
+}
+
+payment [icon:money, color:orange]{
+  payment_id string PK
+  bill_id string FK
+  payment_amount decimal
+  payment_type string
+  status string
+  created_at datetime
+}
+
+bill [icon:money, color:orange]{
+  bill_id string PK
+  consultation_id string FK
+  total_amount decimal
+  status string
+}
+
+
+patient.patient_id < appointment.patient_id
+patient.patient_id < emergency.patient_id
+doctor.doctor_id < appointment.doctor_id
+appointment.appointment_id - consultation.consultation_id
+consultation.consultation_id < test.consultation_id
+consultation.consultation_id < bill.consultation_id
+test.consultation_id - report.test_id
+bill.bill_id < payment.bill_id
+
