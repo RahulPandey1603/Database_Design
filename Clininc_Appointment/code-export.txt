@@ -58,6 +58,7 @@ test [icon: mail, color: green] {
 report [icon:mail, color:blue]{
   report_id string pk
   test_id string fk
+  patient_id string fk
   report_summary string
   created_at datetime
   status string
@@ -82,6 +83,7 @@ bill [icon:money, color:orange]{
 
 patient.patient_id < appointment.patient_id
 patient.patient_id < emergency.patient_id
+patient.patient_id < report.patient_id
 doctor.doctor_id < appointment.doctor_id
 appointment.appointment_id - consultation.consultation_id
 consultation.consultation_id < test.consultation_id
