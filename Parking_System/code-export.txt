@@ -1,0 +1,45 @@
+vehicle [icon: car, color: blue] {
+  vehicle_id string pk
+  vehicle_type string
+  vehicle_number string
+}
+zone[icon:parking,color:white]{
+zone_id string pk
+}
+
+level [icon: storage] {
+ level_id string pk
+zone_id string fk
+}
+
+spot [icon:parking, color: blue] {
+  spot_id string pk
+  level_id string fk
+  spot_type string
+  reservation_type string
+  status string
+}
+
+parking [icon: parking, color: yellow]  {
+  parking_id string pk
+  vehicle_id string fk
+  spot_id string fk
+  start_time datetime
+  end_time datetime null
+  status string 
+}
+
+payment [icon: money, color: green] {
+  payment_id string pk
+  parking_id string fk
+  amount decimal 
+  status string
+  createdat datetime
+}
+
+
+vehicle.vehicle_id < parking.vehicle_id
+zone.zone_id < level.zone_id
+level.level_id < spot.level_id
+spot.spot_id < parking.spot_id
+parking.parking_id < payment.parking_id
